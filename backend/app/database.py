@@ -16,6 +16,8 @@ def get_database_url() -> str:
     """
     db_url = os.getenv("DATABASE_URL")
     if db_url and "${" not in db_url:
+        if db_url.startswith("postgres://"):
+            return db_url.replace("postgres://", "postgresql://", 1)
         return db_url
 
     db_user = os.getenv("DB_USER", "postgres")
@@ -32,7 +34,7 @@ DATABASE_URL = get_database_url()
 # Create the SQLAlchemy Engine (pool_pre_ping checks stale connections automatically)
 connect_args = {}
 if DATABASE_URL.startswith("postgresql"):
-    connect_args["connect_timeout"] = 3
+    connect_args["connect_timeout"] = 5
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True, connect_args=connect_args)
 

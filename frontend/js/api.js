@@ -1,9 +1,15 @@
 /**
  * Centralized API client for Student Preparation Platform.
- * Automatically works when served via FastAPI (/ui) OR standalone/file:// on localhost:8000.
+ * Automatically uses same-origin when hosted or served via FastAPI (/ui),
+ * and falls back to http://127.0.0.1:8000 for local file:// or separate static dev ports.
  */
 
-const API_BASE = window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
+const LOCAL_STATIC_PORTS = ["5500", "5501", "3000", "5173", "8080"];
+const API_BASE =
+    window.location.protocol === "file:" ||
+    LOCAL_STATIC_PORTS.includes(window.location.port)
+        ? "http://127.0.0.1:8000"
+        : "";
 const AUTH_TOKEN_KEY = "kiit_prep_auth_token";
 
 function getAuthToken() {

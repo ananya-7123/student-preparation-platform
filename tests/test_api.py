@@ -188,9 +188,9 @@ class StudentPrepPlatformAPITests(unittest.TestCase):
             db.close()
 
     def test_01_root_and_ui_mounted(self) -> None:
-        root_res = self.client.get("/")
-        self.assertEqual(root_res.status_code, 200)
-        self.assertIn("Welcome", root_res.json()["message"])
+        root_res = self.client.get("/", follow_redirects=False)
+        self.assertIn(root_res.status_code, (302, 307))
+        self.assertEqual(root_res.headers.get("location"), "/ui/")
 
         ui_res = self.client.get("/ui/")
         self.assertEqual(ui_res.status_code, 200)
@@ -365,7 +365,7 @@ class StudentPrepPlatformAPITests(unittest.TestCase):
         self.assertEqual(chat_res.status_code, 200)
         chat_data = chat_res.json()
         self.assertIn("6.0", chat_data["response"])
-        self.assertIn("get_company_eligibility", chat_data["tools_used"])
+        self.assertIn("tool_eligibility", chat_data["tools_used"])
 
 
 if __name__ == "__main__":

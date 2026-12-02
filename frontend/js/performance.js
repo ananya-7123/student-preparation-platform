@@ -90,8 +90,8 @@
 
             const catHtml = perf.category_breakdown.length
                 ? perf.category_breakdown
-                      .map(
-                          (cat) => `
+                    .map(
+                        (cat) => `
                         <div style="margin-bottom:12px;">
                             <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
                                 <span>${escapeHtml(cat.category)}</span>
@@ -102,8 +102,8 @@
                             </div>
                         </div>
                     `
-                      )
-                      .join("")
+                    )
+                    .join("")
                 : '<div class="empty-state">No completed category metrics yet.</div>';
 
             const topicRows = perf.topic_breakdown.length
@@ -119,8 +119,8 @@
                         </thead>
                         <tbody>
                             ${perf.topic_breakdown
-                                .map(
-                                    (t) => `
+                    .map(
+                        (t) => `
                                 <tr>
                                     <td><strong>${escapeHtml(t.topic)}</strong></td>
                                     <td>${escapeHtml(t.category)}</td>
@@ -132,8 +132,8 @@
                                     </td>
                                 </tr>
                             `
-                                )
-                                .join("")}
+                    )
+                    .join("")}
                         </tbody>
                     </table>
                 `
@@ -253,8 +253,8 @@
                             </thead>
                             <tbody>
                                 ${rows
-                                    .map(
-                                        (a) => `
+                    .map(
+                        (a) => `
                                     <tr>
                                         <td>#${a.attempt_id}</td>
                                         <td><strong>${escapeHtml(a.student_name)}</strong></td>
@@ -267,8 +267,8 @@
                                         </td>
                                     </tr>
                                 `
-                                    )
-                                    .join("")}
+                    )
+                    .join("")}
                             </tbody>
                         </table>
                     </div>
