@@ -1,5 +1,8 @@
 # KIIT Placement Preparation Platform (KIIT PrepAI)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-kiit--prepai.onrender.com-4f46e5?style=for-the-badge&logo=render&logoColor=white)](https://kiit-prepai.onrender.com)
+
+> **Live Portal:** **[https://kiit-prepai.onrender.com](https://kiit-prepai.onrender.com)** *(hosted on Render + Supabase Cloud PostgreSQL)*  
 > **Agentic AI & RAG-Powered Campus Placement Intelligence Portal**  
 > Built for **Kalinga Institute of Industrial Technology (KIIT University)** students.  
 > Powered by **FastAPI**, **PostgreSQL 17**, **SQLAlchemy**, **LangGraph + Gemini**, **Local Document RAG (pypdf + TF-IDF/NumPy)**, and a **Vanilla HTML/CSS/JS** Single Page Application.
@@ -433,12 +436,9 @@ An automated test suite (`tests/test_api.py`) runs against an isolated in-memory
 - `.env` and `venv/` are excluded by `.gitignore` to prevent credential leakage.
 - Team members can clone the repository, copy `.env.example` to `.env`, and immediately test locally.
 
-### Cloud Database Deployment (Supabase / Neon)
-To share a single database across the team:
-1. Create a free project on [Supabase](https://supabase.com) or [Neon](https://neon.tech).
-2. Run `database/schema.sql` and `database/seed.sql` in the Supabase SQL Editor.
-3. Run `python backend/scripts/import_questions.py` with the Supabase connection string.
-4. Update `DATABASE_URL` in `.env` to point to the cloud database.
+### Cloud Hosting & Database Deployment (Render + Supabase)
+- **Live Web Application:** Deployed on [Render](https://render.com) via [`render.yaml`](render.yaml) at **[https://kiit-prepai.onrender.com](https://kiit-prepai.onrender.com)** (Note: Render free-tier instances sleep after 15 minutes of inactivity and wake in ~30–40 seconds on the first request).
+- **Cloud PostgreSQL Database:** Hosted on [Supabase](https://supabase.com) (`schema.sql` + `seed.sql` + `import_questions.py`) with connection pooling so the deployed portal and local teammates share one live database.
 
 ---
 
