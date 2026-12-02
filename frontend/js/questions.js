@@ -16,8 +16,10 @@
     async function loadFilters() {
         try {
             const data = await window.PrepAPI.getQuestionFilters();
-            document.getElementById("kpiQuestionsTotal").textContent = data.total_questions;
-            document.getElementById("kpiMcqTotal").textContent = data.total_mcqs;
+            const kpiTotal = document.getElementById("kpiQuestionsTotal");
+            if (kpiTotal) kpiTotal.textContent = data.total_questions;
+            const kpiMcq = document.getElementById("kpiMcqTotal");
+            if (kpiMcq) kpiMcq.textContent = data.total_mcqs;
 
             const compSelect = document.getElementById("qFilterCompany");
             compSelect.innerHTML = '<option value="">All Companies</option>';

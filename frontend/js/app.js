@@ -2,23 +2,23 @@
     const VIEW_META = {
         companies: {
             title: "Company Explorer",
-            subtitle: "Verified KIIT placement eligibility, selection rounds, and registered companies",
+            subtitle: "Explore verified KIIT placement eligibility, packages, and hiring rounds",
         },
         questions: {
             title: "Question Bank",
-            subtitle: "Filter MCQ and non-MCQ practice, PYQ, and candidate-reported questions",
+            subtitle: "Practice company-wise PYQs, curated MCQs, and reported interview questions",
         },
         mock: {
             title: "Mock Test Arena",
-            subtitle: "Take timed MCQ mock tests with post-submission scoring and explanations",
+            subtitle: "Take timed placement assessments with instant scoring and detailed explanations",
         },
         performance: {
             title: "Performance Tracker",
-            subtitle: "Track attempt history, category accuracy, and weak topics needing revision",
+            subtitle: "Review your test history, category accuracy, and focus topics",
         },
         agent: {
-            title: "AI Placement Assistant & Docs",
-            subtitle: "Ask LangGraph + PostgreSQL + Recruitment PDF RAG questions",
+            title: "Placement AI",
+            subtitle: "Get instant answers on KIIT placement rules, brochures, and preparation",
         },
     };
 
@@ -274,23 +274,27 @@
         try {
             const health = await window.PrepAPI.getHealth();
             const isHealthy = health && health.database === "connected";
-            dot.className = `dot ${isHealthy ? "ok" : "err"}`;
-            text.textContent = isHealthy ? "API & PostgreSQL Online" : "DB Disconnected";
+            if (dot) dot.className = `dot ${isHealthy ? "ok" : "err"}`;
+            if (text) text.textContent = isHealthy ? "Portal Online" : "Reconnecting...";
         } catch {
-            dot.className = "dot err";
-            text.textContent = "Backend Unreachable";
+            if (dot) dot.className = "dot err";
+            if (text) text.textContent = "Offline";
         }
 
         try {
             const rag = await window.PrepAPI.getRagStatus();
-            document.getElementById("ragStatusBadge").textContent =
-                `RAG: ${rag.indexed_files_count} files / ${rag.total_chunks} chunks`;
-            document.getElementById("kpiRagChunks").textContent = rag.total_chunks;
-            document.getElementById("kpiRagFilesSub").textContent =
-                `${rag.pdf_files_extracted} PDFs + notes indexed`;
+            const badge = document.getElementById("ragStatusBadge");
+            if (badge) {
+                badge.textContent = `RAG: ${rag.indexed_files_count} files / ${rag.total_chunks} chunks`;
+            }
+            const kpiChunks = document.getElementById("kpiRagChunks");
+            if (kpiChunks) kpiChunks.textContent = rag.total_chunks;
+            const kpiFiles = document.getElementById("kpiRagFilesSub");
+            if (kpiFiles) kpiFiles.textContent = `${rag.pdf_files_extracted} PDFs + notes indexed`;
             window.PrepAgent.populateRagCompanies(rag.indexed_companies);
         } catch {
-            document.getElementById("ragStatusBadge").textContent = "RAG: unavailable";
+            const badge = document.getElementById("ragStatusBadge");
+            if (badge) badge.textContent = "Notices unavailable";
         }
     }
 

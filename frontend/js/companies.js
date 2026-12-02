@@ -38,10 +38,10 @@
                     <div class="company-item ${isActive ? "active" : ""}" data-company="${escapeHtml(c.name)}">
                         <div>
                             <div class="company-item-name">${escapeHtml(c.name)}</div>
-                            <div class="company-item-ind">${escapeHtml(c.industry || "Question Bank Company")}</div>
+                            <div class="company-item-ind">${escapeHtml(c.industry || "Practice Bank")}</div>
                         </div>
                         <span class="badge ${hasDriveInfo ? "badge-pyq" : "badge-muted"}">
-                            ${hasDriveInfo ? "Drive Info" : "Q-Bank"}
+                            ${hasDriveInfo ? "Verified Drive" : "Practice"}
                         </span>
                     </div>
                 `;
@@ -104,7 +104,7 @@
         } else {
             eligHtml = `
                 <div class="alert alert-warning" style="margin-top:10px;">
-                    Official KIIT eligibility criteria are not stored for <strong>${escapeHtml(comp.name)}</strong> yet (registered from Question Bank without inventing cutoffs).
+                    Official KIIT eligibility criteria for <strong>${escapeHtml(comp.name)}</strong> haven't been published yet. You can still browse its practice and interview questions.
                 </div>
             `;
         }
@@ -131,7 +131,7 @@
         } else {
             roundsHtml = `
                 <div class="alert alert-info" style="margin-top:10px;">
-                    Selection round sequence is not stored in the database for <strong>${escapeHtml(comp.name)}</strong>.
+                    Detailed selection round sequence is not available for <strong>${escapeHtml(comp.name)}</strong> yet.
                 </div>
             `;
         }
@@ -174,7 +174,8 @@
     async function loadCompanies() {
         try {
             allCompanies = await window.PrepAPI.getCompanies();
-            document.getElementById("kpiCompaniesTotal").textContent = allCompanies.length;
+            const kpiEl = document.getElementById("kpiCompaniesTotal");
+            if (kpiEl) kpiEl.textContent = allCompanies.length;
             renderCompanyList(document.getElementById("companySearchInput").value || "");
 
             if (!selectedCompanyName && allCompanies.length) {

@@ -12,25 +12,13 @@
             msgDiv.textContent = content;
         } else {
             let metaHtml = "";
-            if (meta) {
-                const modeLabel =
-                    meta.mode === "langgraph_gemini"
-                        ? "LangGraph + Gemini"
-                        : "Database + Document RAG";
-                const toolsBadges = (meta.tools_used || [])
-                    .map((t) => `<span class="badge badge-info">${escapeHtml(t)}</span>`)
-                    .join(" ");
-                const sourcesList =
-                    meta.sources && meta.sources.length
-                        ? `<div style="width:100%;margin-top:4px;">Sources: ${meta.sources
-                              .map((s) => `<code>${escapeHtml(s)}</code>`)
-                              .join(", ")}</div>`
-                        : "";
+            if (meta && meta.sources && meta.sources.length) {
                 metaHtml = `
                     <div class="chat-meta">
-                        <span class="badge badge-muted">${modeLabel}</span>
-                        ${toolsBadges}
-                        ${sourcesList}
+                        <span>Sources:</span>
+                        ${meta.sources
+                            .map((s) => `<span class="badge badge-muted">${escapeHtml(s)}</span>`)
+                            .join(" ")}
                     </div>
                 `;
             }
@@ -136,7 +124,7 @@
 
     function populateRagCompanies(indexedCompanies) {
         const ragSelect = document.getElementById("ragCompanySelect");
-        ragSelect.innerHTML = '<option value="">All Indexed Companies</option>';
+        ragSelect.innerHTML = '<option value="">All Companies</option>';
         (indexedCompanies || []).forEach((name) => {
             ragSelect.innerHTML += `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`;
         });
